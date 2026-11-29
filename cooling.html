@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Система охлаждения — ПК-Помощник</title>
+<link rel="stylesheet" href="style_palette_updated.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.component-page{width:calc(100% - 24px);max-width:none;margin:24px auto 40px;color:var(--dark)}
+.component-intro{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:270px;padding:34px 5%;margin-bottom:24px;border-radius:24px;color:#fff;background:linear-gradient(120deg,var(--burgundy),var(--white));overflow:hidden}
+.component-intro-content{flex:1;min-width:0}
+.component-intro-visual{flex:0 0 35%;display:flex;justify-content:flex-end;align-items:center}
+.component-intro-visual img{display:block;width:100%;max-width:320px;max-height:230px;height:auto;object-fit:contain}
+.component-intro h1,.component-intro p{color:#fff}
+.component-intro h1{margin:0 0 12px;font-size:clamp(26px,4vw,38px);line-height:1.2}
+.component-intro p{max-width:850px;margin:0;font-size:18px;line-height:1.6}
+.component-section{margin:22px 0;padding:26px;border:1px solid var(--pale-blue);border-radius:18px;background:var(--white)}
+.component-section h2{margin:0 0 16px;color:var(--burgundy);font-size:clamp(21px,3vw,27px)}
+.component-section p{line-height:1.7}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.spec-item{padding:16px;border-radius:13px;background:var(--page-bg);line-height:1.6}
+.spec-item strong{display:block;margin-bottom:5px;color:var(--burgundy)}
+.task-table-wrap{overflow-x:auto}
+.task-table{width:100%;border-collapse:collapse;min-width:520px}
+.task-table th,.task-table td{padding:13px 15px;border:1px solid var(--pale-blue);text-align:left;line-height:1.5}
+.task-table th{color:#fff;background:var(--burgundy)}
+.expert-tip{padding:22px;border-left:5px solid var(--burgundy);border-radius:14px;background:var(--page-bg);line-height:1.7}
+.mistakes-list{padding-left:22px;line-height:1.8}
+.component-navigation{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:26px}
+.component-nav-link{display:inline-block;padding:12px 18px;border:1px solid var(--pale-blue);border-radius:12px;color:#fff!important;background:linear-gradient(120deg,var(--burgundy),var(--white));text-decoration:none!important;font-weight:700;transition:transform .2s ease,filter .2s ease}
+.component-nav-link:hover{filter:brightness(1.05);transform:translateY(-3px)}
+@media(max-width:700px){.component-intro{padding:26px 22px;flex-direction:column;text-align:center}.component-intro-visual{width:100%;justify-content:center;flex-basis:auto}.component-intro-visual img{max-width:230px;max-height:190px}.component-section{padding:20px 16px}.spec-grid{grid-template-columns:1fr}.component-navigation{align-items:stretch;flex-direction:column}.component-nav-link{text-align:center}}
+</style>
+</head>
+<body>
+<header>
+<h2>Как выбрать компьютер</h2>
+<nav><ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="computers.html">Виды компьютеров</a></li>
+<li><a href="components.html">Комплектующие</a></li>
+<li><a href="tasks.html">Подбор по задачам</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul></nav>
+</header>
+<main class="component-page">
+<section class="component-intro">
+<div class="component-intro-content"><h1>Система охлаждения</h1><p>Система охлаждения отводит тепло от процессора, видеокарты и других компонентов, помогая им работать стабильно.</p></div>
+<div class="component-intro-visual"><img src="images/Cooling.png" alt="Система охлаждения"></div>
+</section>
+<section class="component-section"><h2>Что делает система охлаждения?</h2><p>Во время работы процессор и видеокарта нагреваются. Система охлаждения передаёт тепло от компонентов радиатору, а затем рассеивает его с помощью воздушного потока или жидкости.</p>
+<p>Для процессора используют воздушный кулер или систему жидкостного охлаждения (СЖО). Видеокарты обычно имеют собственные радиаторы и вентиляторы. Корпусные вентиляторы помогают организовать приток холодного и вывод нагретого воздуха.</p>
+<p><strong>Вентиляторы — важная часть охлаждения.</strong> Они перемещают воздух внутри корпуса: одни обычно устанавливают на передней или нижней панели для притока прохладного воздуха, другие — на задней или верхней панели для удаления нагретого. Такой путь воздуха помогает обдувать процессор, видеокарту и другие детали. Вентиляторы также устанавливают на радиаторы процессорных кулеров и СЖО, чтобы отводить от них тепло.</p>
+<p>У вентилятора есть две стороны воздушного потока — вдув и выдув. Направление обычно обозначено стрелками на рамке вентилятора. При установке важно ориентировать их так, чтобы воздух проходил через корпус, а не циркулировал хаотично.</p>
+<p>Если охлаждение подобрано неправильно, температура может стать слишком высокой. Компоненты способны снижать частоты, чтобы уменьшить нагрев, а вентиляторы — работать громче. Важно учитывать мощность деталей, размеры корпуса и крепления.</p></section>
+<section class="component-section"><h2>Ключевые характеристики</h2><div class="spec-grid"><div class="spec-item"><strong>Тип охлаждения</strong>Воздушный кулер использует радиатор и вентилятор. СЖО переносит тепло жидкостью к радиатору.</div>
+<div class="spec-item"><strong>Совместимость с сокетом</strong>Кулер должен иметь крепление для сокета материнской платы и подходить процессору.</div>
+<div class="spec-item"><strong>Теплоотвод</strong>Возможности охлаждения должны соответствовать тепловыделению CPU при предполагаемой нагрузке.</div>
+<div class="spec-item"><strong>Размеры</strong>Проверьте высоту кулера, размеры радиатора и толщину вентиляторов.</div>
+<div class="spec-item"><strong>Уровень шума</strong>На шум влияют вентиляторы, скорость вращения и конструкция охлаждения. Чем выше обороты, тем заметнее может быть шум.</div>
+<div class="spec-item"><strong>Воздушный поток</strong>Обычно организуют приток воздуха спереди или снизу и выдув сзади или сверху корпуса.</div>
+<div class="spec-item"><strong>Размер вентилятора</strong>Распространены модели 120 и 140 мм. Перед покупкой проверьте, какие размеры поддерживает корпус или радиатор.</div>
+<div class="spec-item"><strong>Скорость вращения (RPM)</strong>Показывает, сколько оборотов в минуту делает вентилятор. Более высокая скорость может усилить охлаждение, но часто повышает шум.</div>
+<div class="spec-item"><strong>Воздушный поток (CFM)</strong>Показывает, какой объём воздуха вентилятор перемещает за минуту. Для корпуса важен хороший поток через систему, а для радиатора — способность проталкивать воздух через плотные рёбра.</div>
+<div class="spec-item"><strong>Подключение и управление</strong>3-pin-вентиляторы обычно регулируют изменением напряжения, а 4-pin PWM — сигналом управления. Проверьте наличие подходящего разъёма на материнской плате или контроллере.</div></div></section>
+<section class="component-section">
+<h2>Что выбрать для разных задач?</h2>
+<div class="task-table-wrap"><table class="task-table">
+<thead><tr><th>Задача</th><th>На что ориентироваться</th><th>Для чего хватит</th></tr></thead>
+<tbody><tr><td>Офис и учёба</td><td>Штатный или простой совместимый кулер</td><td>Охлаждение при невысокой нагрузке</td></tr>
+<tr><td>Домашний ПК</td><td>Башенный кулер и 1–2 корпусных вентилятора с продуманным направлением потока</td><td>Баланс температуры и шума</td></tr>
+<tr><td>Игровой компьютер</td><td>Кулер по тепловыделению CPU и несколько корпусных вентиляторов на вдув и выдув</td><td>Стабильность в длительных игровых сессиях</td></tr>
+<tr><td>Мощный процессор</td><td>Производительный воздушный кулер или подходящая СЖО; вентиляторы корпуса должны выводить нагретый воздух</td><td>Отвод тепла при высокой нагрузке</td></tr>
+<tr><td>Компактная сборка</td><td>Совместимые с корпусом вентиляторы и кулер, рассчитанные на ограниченное пространство</td><td>Охлаждение в ограниченном пространстве</td></tr></tbody></table></div>
+<p><small>Это общие ориентиры. Точный выбор зависит от программ, бюджета и остальных комплектующих.</small></p>
+</section>
+<section class="component-section"><h2>Совет от эксперта</h2><div class="expert-tip">Проверьте совместимость кулера с сокетом и корпусом, а затем сравните его возможности с тепловыделением процессора. Для типичной схемы можно поставить вентиляторы спереди на вдув, а сзади и сверху — на выдув. Не обязательно заполнять вентиляторными местами весь корпус: важнее создать понятный поток воздуха и не допускать препятствий перед вентиляторами. После установки проверьте температуры под нагрузкой и очистите фильтры от пыли.</div></section>
+<section class="component-section"><h2>Типичные ошибки</h2><ul class="mistakes-list"><li>Купить кулер, который не подходит по высоте или креплению.</li>
+<li>Оценивать охлаждение только по количеству вентиляторов, не учитывая их размер, характеристики и расположение.</li>
+<li>Установить вентилятор в неправильном направлении — например, направить все вентиляторы на вдув или все на выдув без продуманной схемы.</li>
+<li>Не проверить, поддерживает ли корпус выбранный размер вентилятора и хватает ли разъёмов для подключения.</li>
+<li>Забывать очищать радиаторы, вентиляторы и фильтры от пыли.</li></ul></section>
+<nav class="component-navigation" aria-label="Навигация по комплектующим">
+<a class="component-nav-link" href="power-supply.html">← Предыдущий компонент: Блок питания</a>
+<a class="component-nav-link" href="case.html">Следующий компонент: Корпус →</a>
+</nav>
+</main>
+<footer id="contacts">
+<div class="footer-content">
+<div class="footer-info"><h2>ПК-Помощник</h2><p>Твой путеводитель в мире компьютерной техники.</p></div>
+<div class="footer-navigation"><h3>Навигация</h3>
+<a href="index.html">Главная</a><a href="computers.html">Виды компьютеров</a><a href="components.html">Комплектующие</a><a href="tasks.html">Подбор по задачам</a><a href="faq.html">FAQ</a><a href="contacts.html">Контакты</a>
+</div></div>
+<div class="footer-bottom"><p>© 2026 ПК-Помощник. Учебный проект.</p><p>Автор: Горбатко Мария</p></div>
+</footer>
+</body></html>

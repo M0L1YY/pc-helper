@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Как выбрать компьютер</title>
+<link rel="stylesheet" href="style_palette_updated.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.contact-intro {
+    width:calc(100% - 32px); max-width:none; margin:28px auto; padding:38px 28px;
+    border-radius:22px; background:linear-gradient(120deg,var(--burgundy),var(--white));
+    color:#fff; text-align:center; box-sizing:border-box;
+}
+.contact-intro h1 { margin:0; color:#fff; font-size:clamp(27px,4vw,42px); font-weight:800; }
+.contact-section { width:calc(100% - 40px); max-width:none; margin:34px auto 58px; box-sizing:border-box; }
+.contact-description { max-width:none; margin:0 auto 26px; color:var(--dark); font-size:15px; line-height:1.7; text-align:center; }
+.contact-card { padding:32px; border:1px solid rgba(67,108,152,.22); border-radius:20px; background:#fff; box-shadow:0 7px 22px rgba(36,52,71,.09); }
+.contact-form { display:grid; gap:19px; }
+.contact-field { display:grid; gap:8px; }
+.contact-field label { color:var(--dark); font-size:14px; font-weight:700; }
+.contact-field input,.contact-field textarea {
+    width:100%; box-sizing:border-box; padding:14px 15px; border:1px solid rgba(67,108,152,.35);
+    border-radius:10px; background:var(--page-bg); color:var(--dark);
+    font:500 14px 'Montserrat',sans-serif; outline:none;
+    transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.contact-field input { min-height:48px; }
+.contact-field textarea { min-height:155px; resize:vertical; line-height:1.6; }
+.contact-field input:focus,.contact-field textarea:focus {
+    border-color:var(--navy); background:#fff; box-shadow:0 0 0 3px rgba(98,134,169,.17);
+}
+.contact-field input::placeholder,.contact-field textarea::placeholder { color:#7c8998; opacity:1; }
+.contact-submit {
+    justify-self:start; min-width:170px; padding:14px 26px; border:0; border-radius:10px;
+    background:var(--navy); color:#fff; font:700 14px 'Montserrat',sans-serif; cursor:pointer;
+    transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.contact-submit:hover { background:var(--dark); box-shadow:0 5px 14px rgba(36,52,71,.18); transform:translateY(-1px); }
+.contact-submit:focus-visible { outline:3px solid var(--light-blue); outline-offset:3px; }
+.contact-status { display:none; margin:0; padding:13px 15px; border-radius:10px; background:rgba(182,208,222,.3); color:var(--dark); font-size:13px; line-height:1.6; }
+.contact-status.is-visible { display:block; }
+@media(max-width:700px) {
+    .contact-intro { padding:30px 18px; }
+    .contact-section { width:calc(100% - 28px); margin-top:24px; }
+    .contact-card { padding:22px 18px; }
+    .contact-submit { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .contact-field input,.contact-field textarea,.contact-submit { transition:none; }
+}
+</style>
+</head>
+<body>
+<header>
+<h2>Как выбрать компьютер</h2>
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="components.html">Комплектующие</a></li>
+<li><a href="tasks.html">Подбор по задачам</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section class="contact-intro"><h1>Контакты</h1></section>
+<section class="contact-section" aria-label="Форма обратной связи">
+<p>Есть вопрос или предложение? Заполни форму ниже — мы будем рады твоему сообщению.</p>
+<div class="contact-card">
+<form class="contact-form" id="contactForm">
+<div class="contact-field">
+<label for="contactName">Имя</label>
+<input type="text" id="contactName" name="name" placeholder="Как к вам обращаться?" autocomplete="name" required>
+</div>
+<div class="contact-field">
+<label for="contactEmail">Email</label>
+<input type="email" id="contactEmail" name="email" placeholder="example@mail.com" autocomplete="email" required>
+</div>
+<div class="contact-field">
+<label for="contactMessage">Сообщение</label>
+<textarea id="contactMessage" name="message" placeholder="Напишите свой вопрос или предложение..." required></textarea>
+</div>
+<button class="contact-submit" type="submit">Отправить</button>
+<p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+<footer id="contacts">
+<div class="footer-content">
+<div class="footer-info">
+<h2>ПК-Помощник</h2>
+<p>Твой путевoдитель в мире компьютерной техники.</p>
+</div>
+<div class="footer-navigation">
+<h3>Навигация</h3>
+<a href="index.html">Главная</a>
+<a href="components.html">Комплектующие</a>
+<a href="tasks.html">Подбор по задачам</a>
+<a href="faq.html">FAQ</a>
+<a href="contacts.html">Контакты</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 ПК-Помощник. Учебный проект.</p>
+<p>Автор: Горбатко Мария</p>
+</div>
+</footer>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const status = document.getElementById('contactStatus');
+    status.textContent = 'Форма заполнена корректно. Для отправки сообщения необходимо подключить обработчик формы на сайте.';
+    status.classList.add('is-visible');
+});
+</script>
+</body>
+</html>

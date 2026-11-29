@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подбор по задачам — Как выбрать компьютер</title>
+
+    <link rel="stylesheet" href="style_palette_updated.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .page-intro {
+            width: calc(100% - 32px);
+            max-width: none;
+            margin: 28px auto;
+            padding: 38px 28px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, var(--burgundy), var(--white));
+            color: #fff;
+            text-align: center;
+        }
+
+        .page-intro h1 {
+            margin-bottom: 14px;
+            color: #fff;
+            font-size: clamp(27px, 4vw, 42px);
+        }
+
+        .page-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #fff;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .tasks-section,
+        .builder-section {
+            width: calc(100% - 40px);
+            max-width: none;
+            margin: 30px auto;
+            padding: 10px 0;
+            box-sizing: border-box;
+        }
+
+        .section-description {
+            max-width: 850px;
+            margin: 0 auto 22px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .task-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 24px 20px;
+            border: 1px solid var(--light-blue);
+            border-radius: 18px;
+            background: var(--white);
+            box-shadow: 0 6px 18px rgba(36, 52, 71, .07);
+        }
+
+        .task-symbol {
+            display: grid;
+            place-items: center;
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 14px;
+            border-radius: 18px;
+            background: transparent;
+            font-size: 42px;
+        }
+
+        .task-card h2 {
+            margin: 0 0 14px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .task-card h3 {
+            margin: 14px 0 6px;
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .task-card p,
+        .task-card li {
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .task-card p { margin: 0 0 8px; }
+        .task-card ul { padding-left: 19px; margin: 0 0 10px; }
+        .task-card li { margin-bottom: 5px; }
+
+        .task-budget {
+            margin-top: auto;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: var(--pale-blue);
+            color: var(--dark);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .task-saving {
+            margin-top: 12px !important;
+            padding-top: 10px;
+            border-top: 1px solid var(--light-blue);
+        }
+
+        .task-saving strong { color: var(--burgundy); }
+
+        .builder-box {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 28px;
+            border: 1px solid var(--light-blue);
+            border-radius: 18px;
+            background: var(--white);
+            box-shadow: 0 6px 18px rgba(36, 52, 71, .07);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 9px;
+            color: var(--dark);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            height: 9px;
+            margin-bottom: 26px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--light-blue);
+        }
+
+        .progress-fill {
+            width: 33.333%;
+            height: 100%;
+            border-radius: 20px;
+            background: var(--burgundy);
+            transition: width .25s ease;
+        }
+
+        .question-title {
+            margin: 0 0 20px;
+            text-align: center;
+            color: var(--dark);
+            font-size: 21px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-height: 54px;
+            padding: 14px;
+            border: 1px solid var(--light-blue);
+            border-radius: 12px;
+            background: var(--page-bg);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .quiz-option:hover,
+        .quiz-option:has(input:checked) {
+            border-color: var(--burgundy);
+            background: var(--pale-blue);
+        }
+
+        .quiz-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--burgundy);
+            flex: 0 0 auto;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .quiz-button {
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--navy);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .quiz-button:hover { background: var(--burgundy); }
+        .quiz-button:disabled { opacity: .45; cursor: not-allowed; }
+        .quiz-button.secondary { background: var(--blue); }
+        .quiz-button.secondary:hover { background: var(--burgundy); }
+
+        .quiz-error {
+            min-height: 18px;
+            margin: 12px 0 0;
+            color: var(--burgundy);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 24px;
+            padding: 22px;
+            border: 1px solid var(--light-blue);
+            border-radius: 16px;
+            background: var(--page-bg);
+        }
+
+        .result-box h2 {
+            margin: 0 0 10px;
+            color: var(--dark);
+            text-align: left;
+        }
+
+        .result-box p {
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .result-item {
+            padding: 13px;
+            border: 1px solid var(--light-blue);
+            border-radius: 10px;
+            background: var(--white);
+        }
+
+        .result-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--navy);
+            font-size: 12px;
+        }
+
+        .result-item span {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .result-price {
+            color: var(--burgundy);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .disclaimer {
+            max-width: 900px;
+            margin: 16px auto 0;
+            color: var(--dark);
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .back-link:hover { text-decoration: underline; }
+
+        @media (max-width: 900px) {
+            .tasks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .task-card:last-child { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 600px) {
+            header { text-align: center; }
+
+            .page-intro {
+                margin: 14px auto 22px;
+                padding: 26px 18px;
+            }
+
+            .page-intro p { font-size: 18px; }
+
+            .tasks-section,
+            .builder-section {
+                width: calc(100% - 24px);
+                margin: 20px auto;
+            }
+
+            .tasks-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .task-card:last-child { grid-column: auto; }
+            .task-card { padding: 20px 17px; }
+            .builder-box { padding: 21px 16px; }
+            .options-grid, .result-grid { grid-template-columns: 1fr; }
+            .question-title { font-size: 18px; }
+
+            .quiz-actions { flex-direction: column-reverse; }
+            .quiz-button { width: 100%; }
+
+            .result-box { padding: 18px 14px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+        <h2>Как выбрать компьютер</h2>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="computers.html">Виды компьютеров</a></li>
+                <li><a href="components.html">Комплектующие</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h1>Какая конфигурация нужна именно тебе?</h1>
+            <p>Выберите свою задачу и получите готовые рекомендации по комплектующим</p>
+        </section>
+
+        <section class="tasks-section">
+            <h1>Подбор компьютера по задачам</h1>
+            <p>Выберите сценарий использования, чтобы узнать, какие комплектующие подойдут, сколько примерно стоит такая система и на чём можно сэкономить.</p>
+
+            <div class="tasks-grid">
+                <article class="task-card">
+                    <div class="task-symbol" aria-hidden="true"><img src="images/22.png" alt="книги"></div>
+                    <h2>Для учёбы и офиса</h2>
+                    <h3>Для каких задач?</h3>
+                    <p>Документы, таблицы, браузер, видеозвонки, онлайн-обучение и презентации.</p>
+                    <h3>Рекомендуемая конфигурация</h3>
+                    <ul>
+                        <li><strong>Процессор:</strong> Intel Core i3 / AMD Ryzen 3 или выше</li>
+                        <li><strong>RAM:</strong> 16 ГБ</li>
+                        <li><strong>Накопитель:</strong> SSD 512 ГБ</li>
+                        <li><strong>Видеокарта:</strong> встроенная графика</li>
+                        <li><strong>Дополнительно:</strong> Full HD монитор</li>
+                    </ul>
+                    <div class="task-budget">Примерный бюджет: 35 000–60 000 ₽</div>
+                    <p class="task-saving"><strong>За что не переплачивать:</strong> за мощную видеокарту, флагманский процессор и большой объём памяти, если не используешь тяжёлые программы.</p>
+                </article>
+
+                <article class="task-card">
+                    <div class="task-symbol" aria-hidden="true"><img src="images/6.png" alt="игры"></div>
+                    <h2>Для игр</h2>
+                    <h3>Для каких задач?</h3>
+                    <p>Современные игры, высокий FPS, качественная графика и запуск новых проектов.</p>
+                    <h3>Рекомендуемая конфигурация</h3>
+                    <ul>
+                        <li><strong>Процессор:</strong> Intel Core i5 / AMD Ryzen 5</li>
+                        <li><strong>RAM:</strong> 16–32 ГБ</li>
+                        <li><strong>Накопитель:</strong> NVMe SSD 1 ТБ</li>
+                        <li><strong>Видеокарта:</strong> дискретная игрового уровня</li>
+                        <li><strong>Дополнительно:</strong> качественный блок питания и охлаждение</li>
+                    </ul>
+                    <div class="task-budget">Примерный бюджет: 75 000–150 000 ₽</div>
+                    <p class="task-saving"><strong>За что не переплачивать:</strong> за топовую материнскую плату и флагманский процессор, если основная нагрузка — игры.</p>
+                </article>
+
+                <article class="task-card">
+                    <div class="task-symbol" aria-hidden="true"><img src="images/23.png" alt="монтаж видео"></div>
+                    <h2>Для монтажа видео</h2>
+                    <h3>Для каких задач?</h3>
+                    <p>Монтаж роликов, работа с несколькими дорожками, цветокоррекция, эффекты и экспорт видео.</p>
+                    <h3>Рекомендуемая конфигурация</h3>
+                    <ul>
+                        <li><strong>Процессор:</strong> Intel Core i7 / AMD Ryzen 7</li>
+                        <li><strong>RAM:</strong> от 32 ГБ</li>
+                        <li><strong>Накопитель:</strong> NVMe SSD 1–2 ТБ</li>
+                        <li><strong>Видеокарта:</strong> дискретная, от 8 ГБ видеопамяти</li>
+                        <li><strong>Дополнительно:</strong> отдельное место для хранения исходников</li>
+                    </ul>
+                    <div class="task-budget">Примерный бюджет: 110 000–220 000 ₽</div>
+                    <p class="task-saving"><strong>За что не переплачивать:</strong> за профессиональную видеокарту, если работаешь с обычными Full HD или 4K-проектами без сложных эффектов.</p>
+                </article>
+
+                <article class="task-card">
+                    <div class="task-symbol" aria-hidden="true"><img src="images/7.png" alt="программирование"></div>
+                    <h2>Для программирования</h2>
+                    <h3>Для каких задач?</h3>
+                    <p>Среды разработки, компиляция, несколько приложений одновременно, виртуальные машины и контейнеры.</p>
+                    <h3>Рекомендуемая конфигурация</h3>
+                    <ul>
+                        <li><strong>Процессор:</strong> Intel Core i5/i7 или AMD Ryzen 5/7</li>
+                        <li><strong>RAM:</strong> 16–32 ГБ</li>
+                        <li><strong>Накопитель:</strong> NVMe SSD 1 ТБ</li>
+                        <li><strong>Видеокарта:</strong> встроенная для большинства задач</li>
+                        <li><strong>Дополнительно:</strong> удобный монитор</li>
+                    </ul>
+                    <div class="task-budget">Примерный бюджет: 55 000–110 000 ₽</div>
+                    <p class="task-saving"><strong>За что не переплачивать:</strong> за игровую видеокарту, если не занимаешься разработкой игр, ML или графическими вычислениями.</p>
+                </article>
+
+                <article class="task-card">
+                    <div class="task-symbol" aria-hidden="true"><img src="images/8.png" alt="дизайн и 3D"></div>
+                    <h2>Для дизайна и 3D</h2>
+                    <h3>Для каких задач?</h3>
+                    <p>Графические редакторы, иллюстрации, обработка фотографий, 3D-моделирование и визуализация.</p>
+                    <h3>Рекомендуемая конфигурация</h3>
+                    <ul>
+                        <li><strong>Процессор:</strong> Intel Core i7 / AMD Ryzen 7</li>
+                        <li><strong>RAM:</strong> 32–64 ГБ</li>
+                        <li><strong>Накопитель:</strong> NVMe SSD 1–2 ТБ</li>
+                        <li><strong>Видеокарта:</strong> дискретная, от 8 ГБ видеопамяти</li>
+                        <li><strong>Дополнительно:</strong> монитор с хорошей цветопередачей</li>
+                    </ul>
+                    <div class="task-budget">Примерный бюджет: 120 000–250 000 ₽</div>
+                    <p class="task-saving"><strong>За что не переплачивать:</strong> за максимальную видеокарту, если 3D-сцены небольшие и не требуется сложный рендеринг.</p>
+                </article>
+
+                <article class="task-card">
+                    <div class="task-symbol" aria-hidden="true"><img src="images/24.png" alt="дом и развлечения"></div>
+                    <h2>Для дома и развлечений</h2>
+                    <h3>Для каких задач?</h3>
+                    <p>Фильмы, музыка, интернет, общение, хранение фотографий и повседневные приложения.</p>
+                    <h3>Рекомендуемая конфигурация</h3>
+                    <ul>
+                        <li><strong>Процессор:</strong> Intel Core i3 / AMD Ryzen 3 или выше</li>
+                        <li><strong>RAM:</strong> 16 ГБ</li>
+                        <li><strong>Накопитель:</strong> SSD 512 ГБ–1 ТБ</li>
+                        <li><strong>Видеокарта:</strong> встроенная графика</li>
+                        <li><strong>Дополнительно:</strong> тихая система охлаждения</li>
+                    </ul>
+                    <div class="task-budget">Примерный бюджет: 35 000–65 000 ₽</div>
+                    <p class="task-saving"><strong>За что не переплачивать:</strong> за дискретную видеокарту и игровые комплектующие, если компьютер нужен для повседневных задач.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="builder-section" id="builder">
+            <h1>Подбери компьютер за 1 минуту</h1>
+            <p class="section-description">Ответь на 3 вопроса и получи персональную рекомендацию с учётом задач, бюджета и мобильности.</p>
+
+            <div class="builder-box">
+                <div class="progress-info">
+                    <span id="step-label">Шаг 1 из 3</span>
+                    <span id="step-percent">33%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+                <div id="question-area">
+                    <h2 class="question-title" id="question-title">Для чего нужен компьютер?</h2>
+                    <div class="options-grid" id="options"></div>
+                    <p class="quiz-error" id="quiz-error" aria-live="polite"></p>
+                    <div class="quiz-actions">
+                        <button class="quiz-button secondary" id="back-btn" type="button" disabled>Назад</button>
+                        <button class="quiz-button" id="next-btn" type="button" disabled>Далее</button>
+                    </div>
+                </div>
+
+                <div class="result-box" id="result" aria-live="polite">
+                    <h2>Твоя рекомендация готова!</h2>
+                    <p id="result-intro"></p>
+                    <div class="result-grid" id="result-grid"></div>
+                    <p class="result-price" id="result-price"></p>
+                    <p id="result-reason"></p>
+                    <button class="quiz-button" id="restart-btn" type="button">Подобрать заново</button>
+                </div>
+            </div>
+
+            <p class="disclaimer">Стоимость и характеристики ориентировочные, это не предложение магазина. Цены не обновляются автоматически; перед покупкой проверь актуальные предложения и совместимость комплектующих.</p>
+            <a class="back-link" href="index.html">← Вернуться на главную</a>
+        </section>
+    </main>
+<footer id="contacts">
+
+        <div class="footer-content">
+
+            <div class="footer-info">
+                <h2>ПК-Помощник</h2>
+                <p>Твой путевoдитель в мире компьютерной техники.</p>
+            </div>
+
+            <div class="footer-navigation">
+                <h3>Навигация</h3>
+
+                <a href="index.html">Главная</a>
+                <a href="components.html">Комплектующие</a>
+                <a href="tasks.html">Подбор по задачам</a>
+                <a href="faq.html">FAQ</a>
+                <a href="contacts.html">Контакты</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ПК-Помощник. Учебный проект.</p>
+            <p>Автор: Горбатко Мария</p>
+        </div>
+
+    </footer>
+
+<script src="catalog-config.js"></script>
+<script src="catalog.js"></script>
+<script>
+const questions = [
+    {
+        title: "Для чего нужен компьютер?",
+        key: "task",
+        options: [
+            ["study", "Учёба и офис"],
+            ["games", "Игры"],
+            ["video", "Монтаж видео"],
+            ["code", "Программирование"],
+            ["design", "Дизайн и 3D"],
+            ["home", "Дом и развлечения"]
+        ]
+    },
+    {
+        title: "Какой у тебя бюджет?",
+        key: "budget",
+        options: [
+            ["low", "", "До 50 000 ₽"],
+            ["mid", "", "50 000 – 80 000 ₽"],
+            ["upper", "", "80 000 – 120 000 ₽"],
+            ["high", "", "120 000 – 200 000 ₽"],
+            ["premium", "", "Более 200 000 ₽"]
+        ]
+    },
+    {
+        title: "Какой тип компьютера тебе подходит?",
+        key: "mobile",
+        options: [
+            ["laptop", "Ноутбук — можно брать с собой"],
+            ["desktop", "Стационарный ПК — отдельный системный блок"],
+            ["monoblock", "Моноблок — компьютер и экран в одном корпусе"]
+        ]
+    }
+];
+
+const answers = { task: null, budget: null, mobile: null };
+let currentStep = 0;
+
+const questionArea = document.getElementById("question-area");
+const resultBox = document.getElementById("result");
+const optionsContainer = document.getElementById("options");
+const nextButton = document.getElementById("next-btn");
+const backButton = document.getElementById("back-btn");
+
+function renderStep() {
+    const question = questions[currentStep];
+
+    document.getElementById("step-label").textContent = `Шаг ${currentStep + 1} из 3`;
+    document.getElementById("step-percent").textContent = `${Math.round((currentStep + 1) / 3 * 100)}%`;
+    document.getElementById("progress-fill").style.width = `${(currentStep + 1) / 3 * 100}%`;
+    document.getElementById("question-title").textContent = question.title;
+
+    optionsContainer.innerHTML = "";
+
+    question.options.forEach((item) => {
+    const [value, second, third] = item;
+    const label = third ?? second;
+
+    const optionElement = document.createElement("label");
+    optionElement.className = "quiz-option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = question.key;
+    radio.value = value;
+    radio.checked = answers[question.key] === value;
+
+    radio.addEventListener("change", () => {
+        answers[question.key] = value;
+        nextButton.disabled = false;
+        document.getElementById("quiz-error").textContent = "";
+    });
+
+    const caption = document.createElement("span");
+    caption.textContent = label;
+
+    optionElement.append(radio, caption);
+    optionsContainer.append(optionElement);
+});
+
+    nextButton.textContent = currentStep === 2 ? "Подобрать" : "Далее";
+    nextButton.disabled = !answers[question.key];
+    backButton.disabled = currentStep === 0;
+    document.getElementById("quiz-error").textContent = "";
+}
+
+const profiles = {
+    study: {
+        name: "учёба и офис",
+        cpu: "Intel Core i3 / AMD Ryzen 3 или выше",
+        ram: "16 ГБ",
+        drive: "SSD 512 ГБ",
+        gpu: "Встроенная графика",
+        prices: {
+            low: "35 000–50 000 ₽",
+            mid: "45 000–65 000 ₽",
+            upper: "55 000–75 000 ₽",
+            high: "65 000–90 000 ₽",
+            premium: "От 80 000 ₽"
+        },
+        reason: "Для документов, браузера и видеосвязи важнее быстрый SSD и достаточный объём оперативной памяти. Мощная видеокарта обычно не нужна."
+    },
+    games: {
+        name: "игры",
+        cpu: "Intel Core i5 / AMD Ryzen 5",
+        ram: "16–32 ГБ",
+        drive: "NVMe SSD 1 ТБ",
+        gpu: "Дискретная видеокарта игрового уровня",
+        prices: {
+            low: "До 50 000 ₽ — компромиссная сборка",
+            mid: "65 000–80 000 ₽ — начальный игровой уровень",
+            upper: "80 000–120 000 ₽",
+            high: "120 000–200 000 ₽",
+            premium: "От 200 000 ₽"
+        },
+        reason: "В играх особенно важна видеокарта. Старайся распределить бюджет так, чтобы процессор не ограничивал её производительность."
+    },
+    video: {
+        name: "монтаж видео",
+        cpu: "Intel Core i7 / AMD Ryzen 7",
+        ram: "От 32 ГБ",
+        drive: "NVMe SSD 1–2 ТБ",
+        gpu: "Дискретная видеокарта от 8 ГБ видеопамяти",
+        prices: {
+            low: "До 50 000 ₽ — базовый вариант с ограничениями",
+            mid: "70 000–80 000 ₽ — начальный уровень",
+            upper: "95 000–120 000 ₽",
+            high: "120 000–200 000 ₽",
+            premium: "От 200 000 ₽"
+        },
+        reason: "Монтаж использует процессор, оперативную память и видеокарту. Для комфортной работы с тяжёлыми проектами лучше не экономить на RAM и быстром накопителе."
+    },
+    code: {
+        name: "программирование",
+        cpu: "Intel Core i5/i7 / AMD Ryzen 5/7",
+        ram: "16–32 ГБ",
+        drive: "NVMe SSD 1 ТБ",
+        gpu: "Встроенная; дискретная — по необходимости",
+        prices: {
+            low: "40 000–50 000 ₽",
+            mid: "55 000–80 000 ₽",
+            upper: "75 000–110 000 ₽",
+            high: "100 000–160 000 ₽",
+            premium: "От 150 000 ₽"
+        },
+        reason: "Для IDE, компиляции и многозадачности важны процессор, RAM и SSD. Отдельная видеокарта нужна не каждому разработчику."
+    },
+    design: {
+        name: "дизайн и 3D",
+        cpu: "Intel Core i7 / AMD Ryzen 7",
+        ram: "32–64 ГБ",
+        drive: "NVMe SSD 1–2 ТБ",
+        gpu: "Дискретная видеокарта от 8 ГБ видеопамяти",
+        prices: {
+            low: "До 50 000 ₽ — только для простых задач",
+            mid: "70 000–80 000 ₽ — начальный уровень",
+            upper: "100 000–120 000 ₽",
+            high: "120 000–200 000 ₽",
+            premium: "От 200 000 ₽"
+        },
+        reason: "Для 3D важна видеокарта, а для крупных сцен и многозадачности — объём RAM. Для дизайна также стоит выбрать монитор с хорошей цветопередачей."
+    },
+    home: {
+        name: "дома и развлечений",
+        cpu: "Intel Core i3 / AMD Ryzen 3 или выше",
+        ram: "16 ГБ",
+        drive: "SSD 512 ГБ–1 ТБ",
+        gpu: "Встроенная графика",
+        prices: {
+            low: "30 000–50 000 ₽",
+            mid: "40 000–65 000 ₽",
+            upper: "55 000–75 000 ₽",
+            high: "65 000–90 000 ₽",
+            premium: "От 80 000 ₽"
+        },
+        reason: "Для повседневных задач достаточно сбалансированной конфигурации без переплаты за производительные комплектующие."
+    }
+};
+
+nextButton.addEventListener("click", () => {
+    const key = questions[currentStep].key;
+
+    if (!answers[key]) {
+        document.getElementById("quiz-error").textContent = "Выбери один из вариантов, чтобы продолжить.";
+        return;
+    }
+
+    if (currentStep < 2) {
+        currentStep++;
+        renderStep();
+    } else {
+        showResult();
+    }
+});
+
+backButton.addEventListener("click", () => {
+    if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+    }
+});
+
+// Отдельные рекомендации для ноутбуков. Это ориентиры по характеристикам,
+// а не список конкретных моделей из магазина.
+const laptopProfiles = {
+    study: {
+        cpu: "Современный Intel Core i3/Core 5 или AMD Ryzen 3/5 (энергоэффективная серия)",
+        ram: "16 ГБ; желательно, чтобы память можно было расширить",
+        drive: "SSD от 512 ГБ",
+        gpu: "Встроенная графика",
+        display: "14–16 дюймов, IPS, Full HD или выше",
+        extras: "Веб-камера, удобная клавиатура, автономность от 6 часов",
+        reason: "Для учёбы и офиса важны небольшой вес, удобная клавиатура, хорошая автономность и 16 ГБ оперативной памяти. Мощная дискретная видеокарта обычно не нужна."
+    },
+    games: {
+        cpu: "Производительный Intel Core i5/Core 7 или AMD Ryzen 5/7 (серия H/HS или аналогичная)",
+        ram: "16 ГБ минимум; лучше 32 ГБ или возможность расширения",
+        drive: "NVMe SSD от 1 ТБ",
+        gpu: "Дискретная игровая видеокарта; уровень зависит от бюджета и игр",
+        display: "15–17 дюймов, Full HD или выше, желательно 144 Гц",
+        extras: "Мощное охлаждение; учитывать вес и шум под нагрузкой",
+        reason: "Для игр особенно важна дискретная видеокарта и эффективное охлаждение. Сравнивай тесты именно ноутбучных версий видеокарт: они могут заметно отличаться по мощности. Игровой ноутбук обычно работает от сети значительно производительнее, чем от батареи."
+    },
+    video: {
+        cpu: "Производительный Intel Core i7/Core 7 или AMD Ryzen 7 (серия H/HS или аналогичная)",
+        ram: "От 32 ГБ; для тяжёлых проектов желательно 64 ГБ",
+        drive: "NVMe SSD от 1 ТБ; полезен второй слот или внешний накопитель",
+        gpu: "Дискретная видеокарта; для тяжёлого монтажа желательно от 8 ГБ видеопамяти",
+        display: "15–17 дюймов, IPS/OLED с хорошей цветопередачей",
+        extras: "Эффективное охлаждение и достаточное количество портов",
+        reason: "Для монтажа важны процессор, оперативная память, видеокарта и охлаждение. Проверь, можно ли увеличить RAM и установить дополнительный SSD. Для цветокоррекции особенно важны качество и цветовой охват экрана."
+    },
+    code: {
+        cpu: "Intel Core i5/Core 7 или AMD Ryzen 5/7; для тяжёлой компиляции — производительная серия H/HS",
+        ram: "16 ГБ для начала; 32 ГБ предпочтительнее для виртуальных машин и контейнеров",
+        drive: "NVMe SSD от 1 ТБ",
+        gpu: "Встроенная графика обычно достаточна; дискретная нужна для разработки игр, ML и графических задач",
+        display: "14–16 дюймов, желательно разрешение от 1920×1200",
+        extras: "Удобная клавиатура, USB-C, возможность подключения внешнего монитора",
+        reason: "Для программирования важны удобная клавиатура, экран, процессор и объём RAM. Если используешь виртуальные машины, контейнеры или большие проекты, лучше ориентироваться на 32 ГБ памяти."
+    },
+    design: {
+        cpu: "Производительный Intel Core i7/Core 7 или AMD Ryzen 7 (серия H/HS или аналогичная)",
+        ram: "От 32 ГБ; для крупных 3D-сцен — 64 ГБ",
+        drive: "NVMe SSD от 1 ТБ, желательно с возможностью расширения",
+        gpu: "Дискретная видеокарта; для 3D и рендеринга желательно от 8 ГБ видеопамяти",
+        display: "IPS/OLED с высокой точностью цветопередачи и широким цветовым охватом",
+        extras: "Хорошее охлаждение; проверить поддержку нужных графических приложений",
+        reason: "Для дизайна важен качественный экран, а для 3D — производительная дискретная видеокарта и охлаждение. Сверяй требования конкретных программ и проверяй возможность расширения памяти."
+    },
+    home: {
+        cpu: "Современный Intel Core i3/Core 5 или AMD Ryzen 3/5",
+        ram: "16 ГБ",
+        drive: "SSD от 512 ГБ",
+        gpu: "Встроенная графика",
+        display: "15–16 дюймов, IPS, Full HD или выше",
+        extras: "Тихая работа, удобная клавиатура и хорошая автономность",
+        reason: "Для фильмов, интернета и повседневных задач достаточно сбалансированного ноутбука со встроенной графикой, 16 ГБ RAM и SSD. Необязательно переплачивать за игровую видеокарту."
+    }
+};
+
+const budgetLabels = {
+    low: "До 50 000 ₽",
+    mid: "50 000–80 000 ₽",
+    upper: "80 000–120 000 ₽",
+    high: "120 000–200 000 ₽",
+    premium: "Более 200 000 ₽"
+};
+
+async function showResult() {
+    const profile = profiles[answers.task];
+    const device = answers.mobile;
+    const isMobile = device === "laptop";
+    const isMonoblock = device === "monoblock";
+    const grid = document.getElementById("result-grid");
+    const intro = document.getElementById("result-intro");
+    const priceLine = document.getElementById("result-price");
+    const reasonLine = document.getElementById("result-reason");
+
+    grid.innerHTML = "";
+    intro.textContent = "Подбираем рекомендации…";
+    priceLine.textContent = "";
+    reasonLine.textContent = "";
+    questionArea.style.display = "none";
+    resultBox.style.display = "block";
+    document.getElementById("progress-fill").style.width = "100%";
+    document.getElementById("step-label").textContent = "Готово";
+    document.getElementById("step-percent").textContent = "100%";
+
+    try {
+        if (!window.PCHelperCatalog || !window.PCHelperCatalog.isConfigured()) {
+            throw new Error("База пока не подключена. Ниже показан встроенный пример рекомендации.");
+        }
+        const recommendation = await window.PCHelperCatalog.getRecommendation({
+            task: answers.task,
+            budget: answers.budget,
+            device
+        });
+        intro.textContent = recommendation.title;
+        Object.entries(recommendation.specs || {}).forEach(([label, value]) => {
+            const item = document.createElement("div");
+            item.className = "result-item";
+            const strong = document.createElement("strong");
+            strong.textContent = label;
+            const span = document.createElement("span");
+            span.textContent = value;
+            item.append(strong, span);
+            grid.append(item);
+        });
+        priceLine.textContent = `Ориентировочная стоимость: ${window.PCHelperCatalog.formatRubles(recommendation.estimated_min)}–${window.PCHelperCatalog.formatRubles(recommendation.estimated_max)}`;
+        reasonLine.textContent = recommendation.explanation + " Цены являются примерными и не обновляются автоматически.";
+    } catch (error) {
+        // Встроенный резервный вариант: страница продолжает работать, даже если база ещё не настроена.
+        intro.textContent = `Твоя основная задача — ${profile.name}. ${isMobile ? "Ниже — ориентиры для выбора ноутбука." : isMonoblock ? "Ниже — ориентиры для выбора моноблока." : "По твоим ответам подойдёт стационарный компьютер."}`;
+        const laptopProfile = laptopProfiles[answers.task];
+        const monoblockProfiles = {
+            study: ["Intel Core i3 / Core 5 или AMD Ryzen 3/5", "16 ГБ", "SSD 512 ГБ", "Встроенная графика", "23–24 дюйма, IPS, Full HD", "Для учёбы и офиса; проверь веб-камеру и возможность расширения памяти."],
+            games: ["Intel Core i5 / AMD Ryzen 5 или выше", "16–32 ГБ", "SSD 1 ТБ", "Только дискретная графика подходящей мощности", "24–27 дюймов, Full HD/QHD", "Большинство моноблоков не предназначены для тяжёлых игр. Проверяй тесты, охлаждение и шум."],
+            video: ["Intel Core i7 / AMD Ryzen 7 или выше", "32 ГБ желательно", "SSD 1–2 ТБ", "Дискретная графика предпочтительна", "27 дюймов, IPS, хорошая цветопередача", "Для монтажа важны охлаждение, RAM и экран. Уточни возможности апгрейда."],
+            code: ["Intel Core i5/i7 или AMD Ryzen 5/7", "16–32 ГБ", "SSD 1 ТБ", "Встроенная; дискретная по необходимости", "24–27 дюймов, IPS", "Для разработки важны процессор, память и SSD. Проверь расширение RAM и накопителя."],
+            design: ["Intel Core i7 / AMD Ryzen 7 или выше", "32 ГБ желательно", "SSD 1–2 ТБ", "Для 3D нужна дискретная графика", "27 дюймов, IPS, точная цветопередача", "Для 2D-дизайна важен экран, для 3D — видеокарта и охлаждение. Выбор моноблоков для 3D ограничен."],
+            home: ["Intel Core i3 / Core 5 или AMD Ryzen 3/5", "16 ГБ", "SSD 512 ГБ–1 ТБ", "Встроенная графика", "23–27 дюймов, IPS", "Для дома достаточно сбалансированной модели. Сравни звук, камеру, порты и апгрейд."]
+        };
+        const mono = monoblockProfiles[answers.task];
+        const fields = isMobile
+            ? [["Тип устройства", "Ноутбук"], ["Процессор", laptopProfile.cpu], ["Оперативная память", laptopProfile.ram], ["Накопитель", laptopProfile.drive], ["Видеокарта", laptopProfile.gpu], ["Экран", laptopProfile.display], ["Дополнительно", laptopProfile.extras]]
+            : isMonoblock
+                ? [["Тип устройства", "Моноблок"], ["Процессор", mono[0]], ["Оперативная память", mono[1]], ["Накопитель", mono[2]], ["Видеокарта", mono[3]], ["Экран", mono[4]], ["Важно", "Проверь возможность замены/расширения RAM и SSD; апгрейд CPU/GPU обычно ограничен."], ["Рекомендация", mono[5]]]
+                : [["Тип устройства", "Стационарный компьютер"], ["Процессор", profile.cpu], ["Оперативная память", profile.ram], ["Накопитель", profile.drive], ["Видеокарта", profile.gpu], ["Мобильность", "Мобильность не обязательна"]];
+        fields.forEach(([label, value]) => {
+            const item = document.createElement("div");
+            item.className = "result-item";
+            const strong = document.createElement("strong");
+            strong.textContent = label;
+            const span = document.createElement("span");
+            span.textContent = value;
+            item.append(strong, span);
+            grid.append(item);
+        });
+        const monoblockPrices = { low: "40 000–60 000 ₽", mid: "50 000–95 000 ₽", upper: "70 000–135 000 ₽", high: "100 000–220 000 ₽", premium: "От 160 000 ₽" };
+        const localPrice = isMobile ? budgetLabels[answers.budget] : isMonoblock ? monoblockPrices[answers.budget] : profile.prices[answers.budget];
+        priceLine.textContent = `Ориентировочный бюджет: ${localPrice}`;
+        reasonLine.textContent = (isMobile ? laptopProfile.reason : isMonoblock ? mono[5] : profile.reason) + ` (${error.message})`;
+    }
+}
+
+document.getElementById("restart-btn").addEventListener("click", () => {
+    answers.task = null;
+    answers.budget = null;
+    answers.mobile = null;
+    currentStep = 0;
+
+    resultBox.style.display = "none";
+    questionArea.style.display = "block";
+    renderStep();
+});
+
+renderStep();
+</script>
+</body>
+</html>

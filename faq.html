@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Частые вопросы — Как выбрать компьютер</title>
+
+    <link rel="stylesheet" href="style_palette_updated.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .page-intro {
+            width: calc(100% - 32px);
+            max-width: none;
+            margin: 28px auto;
+            padding: 38px 28px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, var(--burgundy), var(--white));
+            color: #fff;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .page-intro h1 {
+            margin: 0 0 10px;
+            color: #fff;
+            font-size: clamp(27px, 4vw, 42px);
+            font-weight: 800;
+        }
+
+        .faq-section {
+            width: calc(100% - 40px);
+            max-width: none;
+            margin: 34px auto 54px;
+            padding: 10px 0;
+            box-sizing: border-box;
+        }
+
+        .faq-intro {
+            margin: 0 auto 24px;
+            max-width: 760px;
+            color: var(--dark);
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .faq-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .faq-item {
+            overflow: hidden;
+            border: 1px solid rgba(67, 108, 152, .22);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 5px 16px rgba(36, 52, 71, .07);
+            transition: box-shadow .2s ease, border-color .2s ease;
+        }
+
+        .faq-item[open] {
+            border-color: var(--blue);
+            box-shadow: 0 8px 22px rgba(36, 52, 71, .11);
+        }
+
+        .faq-question {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 21px 24px;
+            color: var(--dark);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.5;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .faq-question::-webkit-details-marker { display: none; }
+
+        .faq-question::after {
+            content: '+';
+            display: flex;
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--light-blue);
+            color: var(--dark);
+            font-size: 23px;
+            font-weight: 500;
+            line-height: 1;
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .faq-item[open] .faq-question::after {
+            content: '−';
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .faq-question:hover { color: var(--navy); }
+        .faq-question:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: -4px;
+            border-radius: 14px;
+        }
+
+        .faq-answer {
+            padding: 0 24px 22px;
+            color: #465568;
+            font-size: 14px;
+            line-height: 1.8;
+            animation: faq-reveal .2s ease;
+        }
+
+        .faq-answer p { margin: 0; }
+        .faq-answer strong { color: var(--dark); }
+
+        .faq-note {
+            margin: 26px 0 0;
+            padding: 18px 22px;
+            border-left: 4px solid var(--blue);
+            border-radius: 10px;
+            background: rgba(182, 208, 222, .28);
+            color: var(--dark);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @keyframes faq-reveal {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 700px) {
+            .page-intro { padding: 30px 18px; }
+            .faq-section { width: calc(100% - 28px); margin-top: 24px; }
+            .faq-question { padding: 18px 17px; font-size: 15px; }
+            .faq-answer { padding: 0 17px 19px; font-size: 13px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .faq-item, .faq-question::after { transition: none; }
+            .faq-answer { animation: none; }
+        }
+    </style>
+</head>
+<body>
+<header>
+<h2>Как выбрать компьютер</h2>
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="computers.html">Виды компьютеров</a></li>
+<li><a href="components.html">Комплектующие</a></li>
+<li><a href="tasks.html">Подбор по задачам</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+    <section class="page-intro">
+        <h1>Частые вопросы</h1>
+    </section>
+
+    <section class="faq-section" aria-label="Часто задаваемые вопросы о компьютерах">
+        <p>Собрали ответы на вопросы, которые чаще всего возникают при выборе, покупке и использовании компьютера.</p>
+
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary class="faq-question">Ноутбук или ПК?</summary>
+                <div class="faq-answer">
+                    <p>Выбирай <strong>ноутбук</strong>, если важны мобильность, компактность и возможность работать в разных местах. Он уже оснащён экраном, клавиатурой и аккумулятором. <strong>Настольный ПК</strong> лучше подойдёт, если компьютер будет стоять на одном месте: за те же деньги обычно можно получить более высокую производительность, эффективное охлаждение и больше возможностей для апгрейда. Учитывай также стоимость монитора и периферии, если их ещё нет.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">Сколько лет прослужит компьютер?</summary>
+                <div class="faq-answer">
+                    <p>В среднем компьютер может комфортно служить <strong>5–7 лет и дольше</strong>, но срок зависит от качества комплектующих, охлаждения, ухода и требований программ. Для простых офисных задач устройство часто остаётся пригодным дольше, а игровые и профессиональные программы быстрее предъявляют новые требования. Регулярно очищай систему охлаждения от пыли, следи за температурами и при необходимости обновляй отдельные компоненты.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">Можно ли апгрейдить ноутбук?</summary>
+                <div class="faq-answer">
+                    <p>Да, но возможности зависят от конкретной модели. Во многих ноутбуках можно заменить или увеличить <strong>SSD</strong>, а иногда и <strong>оперативную память</strong>. В тонких моделях память часто распаяна на плате, а процессор и видеокарта обычно не рассчитаны на замену. Перед покупкой проверь спецификацию устройства и максимальный поддерживаемый объём памяти и накопителя.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">Что такое «бутылочное горлышко»?</summary>
+                <div class="faq-answer">
+                    <p>«Бутылочное горлышко» — это компонент, который ограничивает общую производительность системы в конкретной задаче. Например, слабый процессор может не позволять мощной видеокарте полностью раскрыть потенциал в некоторых играх. При этом универсально «самого слабого» компонента нет: ограничение зависит от программы, разрешения экрана и настроек. Поэтому комплектующие важно подбирать сбалансированно.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">Стоит ли покупать б/у компьютер?</summary>
+                <div class="faq-answer">
+                    <p>Покупка подержанного компьютера может быть выгодной, если ты можешь проверить его состояние и понимаешь, за что платишь. Попроси показать устройство в работе, проверь температуры, накопитель, память, порты и стабильность под нагрузкой. Уточни историю ремонта и наличие документов. Не переводи предоплату незнакомому продавцу и избегай предложений, цена которых заметно ниже рынка без понятной причины.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">Что важнее: процессор или видеокарта?</summary>
+                <div class="faq-answer">
+                    <p>Это зависит от задач. Для современных игр с высокими настройками графики обычно особенно важна <strong>видеокарта</strong>, но процессор тоже должен быть достаточно производительным, чтобы не ограничивать её. Для офисной работы, программирования и многих повседневных задач достаточно встроенной графики, а важнее могут оказаться процессор, объём оперативной памяти и быстрый SSD. Для монтажа и 3D учитывай требования конкретных программ.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">DDR4 или DDR5?</summary>
+                <div class="faq-answer">
+                    <p><strong>DDR5</strong> — более новое поколение оперативной памяти с более высокой пропускной способностью, но оно требует совместимой материнской платы и процессора. <strong>DDR4</strong> всё ещё подходит для многих систем и может быть выгоднее по общей стоимости. Эти типы памяти несовместимы между собой по слотам, поэтому выбирать нужно с учётом платформы. Не стоит менять всю систему только ради перехода на DDR5, если текущей производительности хватает.</p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">Нужен ли 4K-монитор?</summary>
+                <div class="faq-answer">
+                    <p>4K-монитор полезен для работы с детализированными изображениями, видео и большим количеством окон, а также для игр, если видеокарта способна обеспечить комфортную частоту кадров в таком разрешении. Но у него выше требования к графической системе, особенно в играх. Для повседневных задач и динамичных игр качественный монитор 1080p или 1440p часто оказывается более разумным выбором по цене и нагрузке на видеокарту.</p>
+                </div>
+            </details>
+        </div>
+
+        <p class="faq-note">
+            <strong>Совет:</strong> характеристики и совместимость комплектующих могут отличаться
+            в зависимости от модели. Перед покупкой проверяй спецификации устройств и требования
+            программ, которыми планируете пользоваться.
+        </p>
+    </section>
+</main>
+
+<footer id="contacts">
+<div class="footer-content">
+<div class="footer-info">
+<h2>ПК-Помощник</h2>
+<p>Твой путевoдитель в мире компьютерной техники.</p>
+</div>
+<div class="footer-navigation">
+<h3>Навигация</h3>
+<a href="index.html">Главная</a>
+<a href="components.html">Комплектующие</a>
+<a href="tasks.html">Подбор по задачам</a>
+<a href="faq.html">FAQ</a>
+<a href="contacts.html">Контакты</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 ПК-Помощник. Учебный проект.</p>
+<p>Автор: Горбатко Мария</p>
+</div>
+</footer>
+
+</body>
+</html>
