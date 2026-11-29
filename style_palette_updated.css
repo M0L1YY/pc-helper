@@ -719,3 +719,20 @@ select:focus-visible {
     color: inherit !important;
 }
 
+/* Анимация кнопок «Подробнее» */
+.component-card .component-link {
+    display: inline-block !important;
+    transition: transform 0.2s ease, filter 0.2s ease !important;
+}
+
+.component-card .component-link:hover {
+    filter: brightness(1.05);
+    transform: translateY(-3px);
+}
+
+/* Одинаковый градиент верхних блоков на всех страницах */
+.page-intro,
+.components-intro {
+    background: linear-gradient(120deg, var(--burgundy), var(--white));
+    color: #fff;
+}
