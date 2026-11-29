@@ -736,3 +736,48 @@ select:focus-visible {
     background: linear-gradient(120deg, var(--burgundy), var(--white));
     color: #fff;
 }
+
+/* Расположение текста и изображения */
+.component-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.component-intro-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.component-intro-visual {
+    flex: 0 0 35%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.component-intro-visual img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Отображение на телефонах */
+@media (max-width: 700px) {
+    .component-intro {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .component-intro-visual {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .component-intro-visual img {
+        max-width: 230px;
+    }
+}

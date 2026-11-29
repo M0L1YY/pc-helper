@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Процессор — ПК-Помощник</title>
+<link rel="stylesheet" href="style_palette_updated.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.component-page{width:calc(100% - 24px);max-width:none;margin:24px auto 40px;color:var(--dark)}
+.component-intro{padding:34px 5%;margin-bottom:24px;border-radius:24px;color:#fff;background:linear-gradient(120deg,var(--burgundy),var(--white))}
+.component-intro h1,.component-intro p{color:#fff}
+.component-intro h1{margin:0 0 12px;font-size:clamp(26px,4vw,38px);line-height:1.2}
+.component-intro p{max-width:850px;margin:0;font-size: 18px;line-height:1.6}
+.component-section{margin:22px 0;padding:26px;border:1px solid var(--pale-blue);border-radius:18px;background:var(--white)}
+.component-section h2{margin:0 0 16px;color:var(--burgundy);font-size:clamp(21px,3vw,27px)}
+.component-section p{line-height:1.7}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.spec-item{padding:16px;border-radius:13px;background:var(--page-bg);line-height:1.6}
+.spec-item strong{display:block;margin-bottom:5px;color:var(--burgundy)}
+.task-table-wrap{overflow-x:auto}
+.task-table{width:100%;border-collapse:collapse;min-width:520px}
+.task-table th,.task-table td{padding:13px 15px;border:1px solid var(--pale-blue);text-align:left;line-height:1.5}
+.task-table th{color:#fff;background:var(--burgundy)}
+.expert-tip{padding:22px;border-left:5px solid var(--burgundy);border-radius:14px;background:var(--page-bg);line-height:1.7}
+.expert-tip strong{display:block;margin-bottom:8px;color:var(--burgundy);font-size:19px}
+.mistakes-list{padding-left:22px;line-height:1.8}
+.component-navigation{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:26px}
+.component-nav-link{display:inline-block;padding:12px 18px;border:1px solid var(--pale-blue);border-radius:12px;color:#fff;background:linear-gradient(120deg,var(--burgundy),var(--white));text-decoration:none;font-weight:700;transition:transform .2s ease,filter .2s ease}
+.component-nav-link:hover{filter:brightness(1.05);transform:translateY(-3px)}
+@media(max-width:700px){.component-intro{padding:26px 22px}.component-section{padding:20px 16px}.spec-grid{grid-template-columns:1fr}.component-navigation{align-items:stretch;flex-direction:column}.component-nav-link{text-align:center}}
+</style>
+</head>
+<body>
+<header>
+<h2>Как выбрать компьютер</h2>
+<nav><ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="computers.html">Виды компьютеров</a></li>
+<li><a href="components.html">Комплектующие</a></li>
+<li><a href="tasks.html">Подбор по задачам</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul></nav>
+</header>
+<main class="component-page">
+<section class="component-intro">
+
+    <div class="component-intro-content">
+        <h1>Процессор (CPU)</h1>
+        <p>
+            Процессор выполняет инструкции программ
+            и координирует работу компьютера — от запуска
+            браузера до сложных вычислений в играх
+            и профессиональных приложениях.
+        </p>
+    </div>
+
+    <div class="component-intro-visual">
+        <img src="images/CPU.png"
+             alt="Процессор">
+    </div>
+
+</section>
+<section class="component-section">
+<h2>Что делает процессор?</h2>
+<p>Процессор, или CPU, часто называют «мозгом» компьютера. Он обрабатывает команды операционной системы и приложений, выполняет вычисления и взаимодействует с другими компонентами. От его возможностей зависит, насколько быстро компьютер справляется с задачами, особенно когда важна скорость обработки данных.</p>
+</section>
+<section class="component-section">
+<h2>Ключевые характеристики</h2>
+<div class="spec-grid">
+<div class="spec-item"><strong>Количество ядер</strong>Ядра выполняют задачи. Больше ядер полезно, когда программы умеют распределять работу между ними.</div>
+<div class="spec-item"><strong>Потоки</strong>Потоки помогают ядрам обрабатывать несколько последовательностей команд. Это может ускорять многозадачную работу.</div>
+<div class="spec-item"><strong>Тактовая частота</strong>Измеряется в ГГц и показывает рабочую частоту процессора. Сравнивать процессоры только по этому числу нельзя.</div>
+<div class="spec-item"><strong>Поколение и архитектура</strong>Более новая архитектура часто приносит улучшения производительности и энергоэффективности. Важна модель целиком, а не только её название.</div>
+<div class="spec-item"><strong>Кэш-память</strong>Быстрая встроенная память процессора, которая хранит данные для быстрого доступа. Её объём может влиять на производительность в отдельных задачах.</div>
+<div class="spec-item"><strong>Тепловыделение и охлаждение</strong>Мощному процессору требуется подходящее охлаждение. При перегреве он может снижать частоту, чтобы защитить себя.</div>
+<div class="spec-item"><strong>Встроенная графика</strong>Некоторые процессоры имеют графическое ядро. Оно позволяет выводить изображение без отдельной видеокарты, если производительности хватает для задач.</div>
+<div class="spec-item"><strong>Совместимость</strong>Процессор должен подходить к сокету материнской платы, а плата должна поддерживать его модель и поколение.</div>
+</div>
+</section>
+<section class="component-section">
+<h2>Какой процессор нужен для разных задач?</h2>
+<div class="task-table-wrap"><table class="task-table">
+<thead><tr><th>Задача</th><th>На что ориентироваться</th></tr></thead>
+<tbody>
+<tr><td>Учёба и интернет</td><td>Современный процессор начального или среднего уровня; для документов и браузера не обязательно брать дорогую модель.</td></tr>
+<tr><td>Офис и многозадачность</td><td>Модель среднего уровня с хорошей производительностью на ядро и достаточным количеством ядер для одновременной работы приложений.</td></tr>
+<tr><td>Современные игры</td><td>Процессор среднего или высокого уровня, который не будет заметно ограничивать выбранную видеокарту. Требования зависят от игры и разрешения.</td></tr>
+<tr><td>Фото и видеомонтаж</td><td>Больше производительных ядер и потоков обычно полезно при обработке и экспорте; учитывайте требования конкретной программы.</td></tr>
+<tr><td>3D и сложные рабочие задачи</td><td>Высокопроизводительная модель с достаточным количеством ядер, подходящим охлаждением и совместимой платформой.</td></tr>
+</tbody></table></div>
+<p><small>Это общие ориентиры: точный выбор зависит от программ, бюджета и остальных комплектующих.</small></p>
+</section>
+<section class="component-section">
+<h2>Совет от эксперта</h2>
+<div class="expert-tip">Выбирайте процессор под реальные задачи и учитывайте всю платформу: материнскую плату, охлаждение и оперативную память. Не стоит переплачивать за максимальное число ядер или высокую частоту, если ваши программы ими не воспользуются.</div>
+</section>
+<section class="component-section">
+<h2>Типичные ошибки</h2>
+<ul class="mistakes-list">
+<li>Сравнивать процессоры только по тактовой частоте или количеству ядер, не учитывая поколение и реальные тесты.</li>
+<li>Покупать процессор, не проверив совместимость сокета и поддержку конкретной модели материнской платой.</li>
+<li>Не учитывать охлаждение и блок питания, необходимые для выбранной конфигурации.</li>
+</ul>
+</section>
+<nav class="component-navigation" aria-label="Навигация по комплектующим">
+    <a class="component-nav-link" href="components.html" style="color: #fff; text-decoration: none;">
+        ← К обзору комплектующих
+    </a>
+
+    <a class="component-nav-link" href="ram.html" style="color: #fff; text-decoration: none;">
+        Следующий компонент: Оперативная память →
+    </a>
+</nav>
+</main>
+<footer id="contacts">
+
+    <div class="footer-content">
+
+        <div class="footer-info">
+            <h2>ПК-Помощник</h2>
+            <p>Твой путевoдитель в мире компьютерной техники.</p>
+        </div>
+
+        <div class="footer-navigation">
+            <h3>Навигация</h3>
+
+            <a href="index.html">Главная</a>
+            <a href="computers.html">Виды компьютеров</a>
+            <a href="components.html">Комплектующие</a>
+            <a href="tasks.html">Подбор по задачам</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 ПК-Помощник. Учебный проект.</p>
+        <p>Автор: Горбатко Мария</p>
+    </div>
+
+</footer>
+</body>
+</html>
